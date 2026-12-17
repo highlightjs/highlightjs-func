@@ -13,7 +13,8 @@ const IDENTIFIER = '(?!")(`([^`]+)`|' +
   '(?![_`{}]))([^;,\\[\\]\\(\\)\\s~.]+))'
 
 const STRING = /\"[^\n\"]+\"[Hhcusa]?/
-const NUMBER = /(-?(?!_)([\d_]+|0x[\d_a-fA-F]+)|0b[1_0]+)(?<!_)(?=[\s\)\],;])/
+// Each base must end in a digit, not a separator.
+const NUMBER = /(?:-?(?:\d(?:[\d_]*\d)?|0x[\da-fA-F_]*[\da-fA-F])|0b[01_]*[01])(?=[\s\)\],;])/
 
 export default function(hljs) {
   return {

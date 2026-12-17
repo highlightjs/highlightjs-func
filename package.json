@@ -36,6 +36,7 @@
     "test": "mocha --reporter spec --reporter-option maxDiffSize=0"
   },
   "devDependencies": {
+    "acorn": "^8.19.2",
     "highlight.js": "^11.6.0",
     "mocha": "^10.0.0",
     "should": "^13.2.3"

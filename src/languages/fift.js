@@ -211,10 +211,12 @@ export default function(hljs) {
           /x\._/, /x\./,
 
           /\|\+/, /\|/, /\|_/,
-
-          // Should be the last:
-          /(?<=\s)\.(?=\s)/,
         ),
+      },
+      {
+        // A standalone print word. Leave the preceding whitespace unstyled.
+        'match': [/\s/, /\.(?=\s)/],
+        'scope': { 2: 'operator' },
       },
 
       // Primitives
